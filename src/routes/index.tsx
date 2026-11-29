@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import {
   contactEmail,
   faqs,
@@ -26,13 +27,13 @@ import {
 
 export const Route = createFileRoute("/")({
   component: Home,
-  head: () => ({
-    meta: [
-      {
-        title: "Anchor Token ($ANCHOR) · Official · Live on Solana",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Anchor Token ($ANCHOR) · Official · Live on Solana",
+      description:
+        "Official Anchor Token ($ANCHOR) site. Live on Solana via Pump.fun with zero dev allocation. Holder members area, Anchor Desk and Rug Check.",
+      path: "/",
+    }),
 });
 
 function Home() {

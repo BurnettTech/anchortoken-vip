@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import {
   ExternalLink,
   LegalArticle,
@@ -11,9 +12,13 @@ import { brand, operator, tools } from "@/data/content";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
-  head: () => ({
-    meta: [{ title: "Privacy Policy · Anchor Token" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Privacy Policy · Anchor Token",
+      description:
+        "Privacy Policy for anchortoken.vip: what the Anchor Token site collects, and what it does not.",
+      path: "/privacy",
+    }),
 });
 
 function PrivacyPage() {
