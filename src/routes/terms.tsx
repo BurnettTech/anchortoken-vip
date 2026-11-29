@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import {
   ExternalLink,
   LegalArticle,
@@ -11,9 +12,13 @@ import { brand, operator, socials, solana } from "@/data/content";
 
 export const Route = createFileRoute("/terms")({
   component: TermsPage,
-  head: () => ({
-    meta: [{ title: "Terms of Use · Anchor Token" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "Terms of Use · Anchor Token",
+      description:
+        "Terms of Use for anchortoken.vip, the official Anchor Token ($ANCHOR) site.",
+      path: "/terms",
+    }),
 });
 
 function TermsPage() {

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { faqs, rules, socials, solana, wallets } from "@/data/content";
 import { SolanaBackdrop } from "@/components/SolanaBackdrop";
@@ -17,13 +18,13 @@ import {
 
 export const Route = createFileRoute("/solana")({
   component: SolanaPage,
-  head: () => ({
-    meta: [
-      {
-        title: "Anchor Token · Solana / Pump.fun · Official",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Anchor Token · Solana / Pump.fun · Official",
+      description:
+        "Official $ANCHOR on Solana via Pump.fun: official wallets, rules, and answers to common questions about the zero-dev-allocation token.",
+      path: "/solana",
+    }),
 });
 
 function SolanaPage() {
